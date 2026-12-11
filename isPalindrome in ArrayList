@@ -1,0 +1,28 @@
+
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        List<Integer> list = new ArrayList<>();
+        int rev = 0;
+
+        while (head != null) {
+            list.add(head.val);
+            head = head.next;
+        }
+
+        int original = 0;
+
+        for (int i = 0; i < list.size(); i++) {
+            original = original * 10 + list.get(i);
+        }
+
+        for (int i = list.size() - 1; i >= 0; i--) {
+            rev = rev * 10 + list.get(i);
+        }
+
+        if (original == rev) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
